@@ -1,7 +1,5 @@
-"use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
-import { company } from "@/lib/data";
+import { company } from "../lib/data";
 
 const items = [
   { label: "Home", hint: "/", go: "/" },
@@ -23,7 +21,6 @@ export function PaletteButton() {
 }
 
 export default function Palette() {
-  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const [idx, setIdx] = useState(0);
@@ -50,7 +47,7 @@ export default function Palette() {
     if (it.copy) { navigator.clipboard?.writeText(it.copy); setNote("Copied to clipboard"); return; }
     if (it.href) { window.location.href = it.href; return; }
     setOpen(false);
-    router.push(it.go);
+    window.location.href = it.go;
   };
 
   const onKey = (e) => {

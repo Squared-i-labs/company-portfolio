@@ -1,0 +1,5 @@
+---
+// Static wrapper. The scroll-in animation is driven by one tiny script in Base.astro.
+const { as: Tag = "div", delay = 0, class: cls = "" } = Astro.props;
+---
+<Tag class={`reveal ${cls}`} style={`transition-delay:${delay}ms`}><slot /></Tag>

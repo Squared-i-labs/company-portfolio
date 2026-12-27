@@ -1,4 +1,3 @@
-"use client";
 import { useEffect, useRef } from "react";
 
 // Site-wide polish: cursor ring, card spotlight, magnetic buttons, scroll progress.

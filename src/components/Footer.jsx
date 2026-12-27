@@ -1,6 +1,5 @@
-import Link from "next/link";
 import Logo from "./Logo";
-import { company, nav, services } from "@/lib/data";
+import { company, nav, services } from "../lib/data";
 
 export default function Footer() {
   return (
@@ -13,15 +12,15 @@ export default function Footer() {
         <div>
           <h4>Services</h4>
           {services.slice(0, 5).map((s) => (
-            <Link key={s.id} href="/services">{s.title}</Link>
+            <a key={s.id} href="/services">{s.title}</a>
           ))}
         </div>
         <div>
           <h4>Company</h4>
           {nav.map((n) => (
-            <Link key={n.href} href={n.href}>{n.label}</Link>
+            <a key={n.href} href={n.href}>{n.label}</a>
           ))}
-          <Link href="/contact">Contact</Link>
+          <a href="/contact">Contact</a>
         </div>
         <div>
           <h4>Reach us</h4>

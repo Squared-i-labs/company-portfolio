@@ -1,4 +1,3 @@
-"use client";
 import { useEffect, useRef } from "react";
 
 // Giant type ribbon whose speed and skew react to scroll velocity.

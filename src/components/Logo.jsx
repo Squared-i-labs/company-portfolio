@@ -1,4 +1,3 @@
-import Link from "next/link";
 
 // Vector redraw of the supplied squared-i mark (outlined isometric cube + detached "i" dot cube).
 export function LogoMark({ size = 36, className = "" }) {
@@ -18,11 +17,11 @@ export function LogoMark({ size = 36, className = "" }) {
 
 export default function Logo() {
   return (
-    <Link href="/" className="logo" aria-label="squared-i home">
+    <a href="/" className="logo" aria-label="squared-i home">
       <LogoMark size={34} />
       <span className="logo-word">
         squared<span>-i</span>
       </span>
-    </Link>
+    </a>
   );
 }

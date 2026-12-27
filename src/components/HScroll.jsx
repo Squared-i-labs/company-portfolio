@@ -1,4 +1,3 @@
-"use client";
 import { useEffect, useRef } from "react";
 
 // Vertical scrolling drives a horizontal track (desktop). On small screens it stacks.

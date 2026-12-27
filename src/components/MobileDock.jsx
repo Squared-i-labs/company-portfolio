@@ -1,6 +1,3 @@
-"use client";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Icon from "./Icon";
 
@@ -12,8 +9,7 @@ const tabs = [
 ];
 
 // App-style bottom navigation for phones. Slides away while scrolling down.
-export default function MobileDock() {
-  const pathname = usePathname();
+export default function MobileDock({ pathname = "/" }) {
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
@@ -31,10 +27,10 @@ export default function MobileDock() {
       {tabs.map((t) => {
         const on = t.href === "/" ? pathname === "/" : pathname.startsWith(t.href);
         return (
-          <Link key={t.href} href={t.href} className={`${t.cta ? "dock-cta" : ""} ${on && !t.cta ? "on" : ""}`}>
+          <a key={t.href} href={t.href} className={`${t.cta ? "dock-cta" : ""} ${on && !t.cta ? "on" : ""}`}>
             <Icon name={t.icon} size={t.cta ? 24 : 20} />
             <span>{t.label}</span>
-          </Link>
+          </a>
         );
       })}
       <button onClick={() => window.dispatchEvent(new Event("sq-menu"))} aria-label="Open menu">

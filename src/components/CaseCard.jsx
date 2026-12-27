@@ -1,4 +1,3 @@
-import Tilt from "./Tilt";
 
 // Procedural mock artwork so case studies have visuals without photography.
 function Art({ hue, seed }) {
@@ -27,7 +26,7 @@ function Art({ hue, seed }) {
 
 export default function CaseCard({ study, index = 0 }) {
   return (
-    <Tilt>
+    <div className="tilt">
       <article className="card case">
         <div className="case-art"><Art hue={study.hue} seed={index + 1} /></div>
         <div className="case-body">
@@ -38,6 +37,6 @@ export default function CaseCard({ study, index = 0 }) {
           <div className="tags">{study.tags.map((t) => <span key={t}>{t}</span>)}</div>
         </div>
       </article>
-    </Tilt>
+    </div>
   );
 }

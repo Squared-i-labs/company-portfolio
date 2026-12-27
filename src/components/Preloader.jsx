@@ -1,4 +1,3 @@
-"use client";
 import { useEffect, useState } from "react";
 
 // First-visit intro: the mark draws itself, then the curtain lifts.

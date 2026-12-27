@@ -1,0 +1,12 @@
+---
+import CubeField from "./CubeField.jsx";
+const { eyebrow, text } = Astro.props;
+---
+<section class="page-hero">
+  <div class="page-field"><CubeField client:only="react" size={20} intensity={0.8} /></div>
+  <div class="container">
+    <span class="eyebrow">{eyebrow}</span>
+    <h1 class="rise-block"><slot name="title" /></h1>
+    {text && <p class="lead">{text}</p>}
+  </div>
+</section>

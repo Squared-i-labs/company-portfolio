@@ -1,9 +1,7 @@
-"use client";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import IsoBlocks from "./IsoBlocks";
 import Icon from "./Icon";
-import { services } from "@/lib/data";
+import { services } from "../lib/data";
 
 const base = { product: 24, ai: 32, cloud: 18, security: 16, design: 14, modernize: 28 };
 const scales = [
@@ -79,7 +77,7 @@ export default function Estimator() {
           <div><small>Squad</small><strong>{Math.round(tTeam)} people</strong></div>
         </div>
         <p className="muted est-note">Illustrative only. Every project is scoped properly after a discovery call.</p>
-        <Link href={`/contact?brief=${encodeURIComponent(brief)}`} className="btn btn-primary">Send this brief <Icon name="arrow" size={18} /></Link>
+        <a href={`/contact?brief=${encodeURIComponent(brief)}`} className="btn btn-primary">Send this brief <Icon name="arrow" size={18} /></a>
       </div>
       <div className="est-viz" aria-hidden="true">
         <span className="viz-label">YOUR PROJECT / LIVE PREVIEW</span>

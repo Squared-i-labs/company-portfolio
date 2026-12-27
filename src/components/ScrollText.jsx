@@ -1,4 +1,3 @@
-"use client";
 import { useEffect, useRef } from "react";
 
 // Paragraph whose words light up as it scrolls through the viewport.

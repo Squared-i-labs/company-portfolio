@@ -1,13 +1,9 @@
-"use client";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Logo from "./Logo";
 import { PaletteButton } from "./Palette";
-import { nav } from "@/lib/data";
+import { nav } from "../lib/data";
 
-export default function Header() {
-  const pathname = usePathname();
+export default function Header({ pathname = "/" }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -23,12 +19,12 @@ export default function Header() {
         <Logo />
         <nav className="nav" aria-label="Primary">
           {nav.map((n, i) => (
-            <Link key={n.href} href={n.href} className={pathname.startsWith(n.href) ? "active" : ""}>
+            <a key={n.href} href={n.href} className={pathname.startsWith(n.href) ? "active" : ""}>
               <small>0{i + 1}</small>{n.label}
-            </Link>
+            </a>
           ))}
           <PaletteButton />
-          <Link href="/contact" className="btn btn-primary btn-sm nav-cta">Start a project</Link>
+          <a href="/contact" className="btn btn-primary btn-sm nav-cta">Start a project</a>
         </nav>
         <button className="burger" aria-label="Open menu" onClick={() => window.dispatchEvent(new Event("sq-menu"))}>
           <span>Menu</span><i />

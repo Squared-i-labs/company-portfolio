@@ -1,13 +1,9 @@
-"use client";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LogoMark } from "./Logo";
-import { company, nav } from "@/lib/data";
+import { company, nav } from "../lib/data";
 
 // Full-screen menu for phones. Opens with a circular reveal from the header button.
-export default function MobileMenu() {
-  const pathname = usePathname();
+export default function MobileMenu({ pathname = "/" }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -16,7 +12,6 @@ export default function MobileMenu() {
     return () => window.removeEventListener("sq-menu", toggle);
   }, []);
 
-  useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -33,10 +28,10 @@ export default function MobileMenu() {
       </button>
       <nav className="mm-links" aria-label="Mobile">
         {links.map((l, i) => (
-          <Link key={l.href} href={l.href} tabIndex={open ? 0 : -1} style={{ "--i": i }} className={pathname === l.href ? "on" : ""}>
+          <a key={l.href} href={l.href} tabIndex={open ? 0 : -1} style={{ "--i": i }} className={pathname === l.href ? "on" : ""}>
             <small>0{i + 1}</small>
             <span>{l.label}</span>
-          </Link>
+          </a>
         ))}
       </nav>
       <div className="mm-foot">

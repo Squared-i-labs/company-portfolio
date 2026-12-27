@@ -1,0 +1,7 @@
+# Copy to .dev.vars for local dev. In production set them as Cloudflare secrets:
+#   npx wrangler secret put RESEND_API_KEY
+#   npx wrangler secret put TURNSTILE_SECRET_KEY
+RESEND_API_KEY=
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+CONTACT_TO=hello@squared-i.com
+CONTACT_FROM=squared-i site <noreply@squared-i.com>

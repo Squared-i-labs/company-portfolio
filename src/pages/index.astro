@@ -1,0 +1,169 @@
+---
+import Base from "../layouts/Base.astro";
+import Reveal from "../components/Reveal.astro";
+import Cta from "../components/Cta.astro";
+import Icon from "../components/Icon.jsx";
+import Counter from "../components/Counter.jsx";
+import CubeField from "../components/CubeField.jsx";
+import CaseCard from "../components/CaseCard.jsx";
+import IsoBlocks, { serviceCells } from "../components/IsoBlocks.jsx";
+import Marquee from "../components/Marquee.jsx";
+import ScrollText from "../components/ScrollText.jsx";
+import HScroll from "../components/HScroll.jsx";
+import Estimator from "../components/Estimator.jsx";
+import Quotes from "../components/Quotes.jsx";
+import { services, stats, caseStudies, process, testimonials, clients, posts } from "../lib/data";
+---
+<Base>
+  <section class="hero">
+    <div class="hero-field"><CubeField client:only="react" /></div>
+    <div class="hero-shade"></div>
+    <div class="container hero-in">
+      <span class="eyebrow">squared-i / software engineering studio</span>
+      <h1>
+        <span class="w"><span style="--d: 0ms">We</span></span> <span class="w"><span style="--d: 80ms">engineer</span></span><br />
+        <span class="w"><span style="--d: 160ms"><em class="outline">intelligent</em></span></span><br />
+        <span class="w"><span style="--d: 240ms">software</span></span><span class="w"><span style="--d: 300ms"><sup>2</sup></span></span>
+      </h1>
+      <p class="lead rise-fade">
+        We design, build and run the web platforms, AI systems and cloud infrastructure that ambitious companies depend on.
+      </p>
+      <div class="row rise-fade" style="--fd: 500ms">
+        <a href="/contact" class="btn btn-primary">Start a project <Icon name="arrow" size={18} /></a>
+        <a href="/work" class="btn btn-ghost">Explore our work</a>
+      </div>
+    </div>
+    <div class="container hero-foot">
+      <span><i class="live"></i> <b class="desk">Move your cursor. Click the field.</b><b class="mob">Tap the field. Feel it move.</b></span>
+      <span>Est. 2018 · Colombo · 14 countries</span>
+      <span>ISO 27001 · SOC 2 Type II</span>
+    </div>
+  </section>
+
+  <Marquee client:load words={["Build", "Ship", "Scale", "Repeat"]} />
+
+  <section class="section manifesto">
+    <div class="container">
+      <span class="eyebrow">[01] Who we are</span>
+      <ScrollText client:visible text="We are engineers, designers and strategists who turn ambitious ideas into software that runs the business. Reliably. Beautifully. At any scale. Small senior teams, obsessive craft, and outcomes we are happy to be measured on." />
+    </div>
+  </section>
+
+  <section class="hs-intro container">
+    <span class="eyebrow">[02] What we do</span>
+    <h2>Six disciplines. <em class="outline">One</em> accountable team.</h2>
+    <p class="muted"><span class="desk">Keep scrolling. The reel moves sideways.</span><span class="mob">Swipe through the reel →</span></p>
+  </section>
+  <HScroll client:load>
+    {services.map((s, i) => (
+      <article class="hs-panel">
+        <div class="hs-num">0{i + 1}</div>
+        <IsoBlocks cells={serviceCells(i)} a={26} className="hs-art" />
+        <h3>{s.title}</h3>
+        <p class="muted">{s.blurb}</p>
+        <ul class="ticks">
+          {s.points.map((p) => <li><Icon name="check" size={16} />{p}</li>)}
+        </ul>
+      </article>
+    ))}
+    <article class="hs-panel hs-end">
+      <h3>Need all six?</h3>
+      <p class="muted">Embed a full cross-functional squad with us.</p>
+      <a href="/services" class="btn btn-ghost">All services <Icon name="arrow" size={18} /></a>
+    </article>
+  </HScroll>
+
+  <section class="section">
+    <div class="container">
+      <Reveal class="stats">
+        {stats.map((s) => (
+          <div class="stat">
+            <strong><Counter client:visible value={s.value} suffix={s.suffix} decimals={s.decimals} /></strong>
+            <span>{s.label}</span>
+          </div>
+        ))}
+      </Reveal>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <Reveal class="sec-head">
+        <span class="eyebrow">[03] Selected work</span>
+        <h2>Outcomes that show up <em class="outline">in the numbers.</em></h2>
+      </Reveal>
+      <div class="grid-2 snap-m">
+        {caseStudies.map((c, i) => (
+          <Reveal delay={(i % 2) * 90}><CaseCard study={c} index={i} /></Reveal>
+        ))}
+      </div>
+      <div class="row" style="margin-top: 40px">
+        <a href="/work" class="btn btn-ghost">All case studies <Icon name="arrow" size={18} /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <Reveal class="sec-head">
+        <span class="eyebrow">[04] Try it</span>
+        <h2>Sketch your project in <em class="outline">thirty seconds.</em></h2>
+        <p class="muted">Pick what you need and watch it take shape. Get an indicative budget and timeline instantly.</p>
+      </Reveal>
+      <Reveal><Estimator client:visible /></Reveal>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <Reveal class="sec-head">
+        <span class="eyebrow">[05] How we work</span>
+        <h2>Four steps. No surprises.</h2>
+      </Reveal>
+      <div class="grid-4 steps">
+        {process.map((p, i) => (
+          <Reveal delay={i * 110} class="step">
+            <small>{p.n}</small>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <Reveal class="sec-head">
+        <span class="eyebrow">[06] Client voices</span>
+        <h2>Partners, not vendors.</h2>
+      </Reveal>
+      <Reveal><Quotes client:visible items={testimonials} /></Reveal>
+      <div class="client-row">
+        {clients.map((c) => <span>{c}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <Reveal class="sec-head">
+        <span class="eyebrow">[07] Insights</span>
+        <h2>Notes from the engineering floor.</h2>
+      </Reveal>
+      <div class="grid-3 snap-m">
+        {posts.map((p, i) => (
+          <Reveal delay={i * 80}>
+            <article class="card post" style="height: 100%">
+              <span class="tag">{p.tag}</span>
+              <h3>{p.title}</h3>
+              <small>{p.date} · {p.read} read</small>
+            </article>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Cta />
+</Base>

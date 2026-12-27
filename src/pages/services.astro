@@ -1,0 +1,48 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Reveal from "../components/Reveal.astro";
+import Cta from "../components/Cta.astro";
+import Icon from "../components/Icon.jsx";
+import IsoBlocks, { serviceCells } from "../components/IsoBlocks.jsx";
+import { services, process } from "../lib/data";
+---
+<Base title="Services" description="Product engineering, AI and data, cloud, security, design and legacy modernization from one accountable senior team.">
+  <PageHero eyebrow="Services" text="Six integrated capabilities. Engage us for a single project or embed a full cross-functional team.">
+    <Fragment slot="title">Everything you need to <span class="grad">ship and scale.</span></Fragment>
+  </PageHero>
+  <section class="section" style="padding-top: 40px">
+    <div class="container">
+      {services.map((s, i) => (
+        <Reveal class="svc-row">
+          <div>
+            <IsoBlocks cells={serviceCells(i)} a={16} className="svc-art" />
+            <h2>{s.title}</h2>
+            <p class="muted">{s.blurb}</p>
+          </div>
+          <ul class="ticks card">
+            {s.points.map((p) => (
+              <li><Icon name="check" size={18} />{p}</li>
+            ))}
+          </ul>
+        </Reveal>
+      ))}
+    </div>
+  </section>
+  <section class="section" style="background: var(--bg-2)">
+    <div class="container">
+      <Reveal class="sec-head">
+        <span class="eyebrow">Engagement</span>
+        <h2>Four steps from idea to impact.</h2>
+      </Reveal>
+      <div class="grid-4">
+        {process.map((p, i) => (
+          <Reveal delay={i * 90} class="step">
+            <small>{p.n}</small><h3>{p.title}</h3><p>{p.text}</p>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Base>

@@ -1,0 +1,80 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.jsx";
+import Footer from "../components/Footer.jsx";
+import Preloader from "../components/Preloader.jsx";
+import GlobalFX from "../components/GlobalFX.jsx";
+import Palette from "../components/Palette.jsx";
+import MobileMenu from "../components/MobileMenu.jsx";
+import MobileDock from "../components/MobileDock.jsx";
+import { company } from "../lib/data";
+
+const { title, description = "squared-i is a software engineering company building product, AI, cloud and security solutions for ambitious businesses." } = Astro.props;
+const fullTitle = title ? `${title} | squared-i` : "squared-i | Engineering intelligent software";
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+const canonical = new URL(pathname, Astro.site);
+const ogImage = new URL("/brand/logo-full.jpg", Astro.site);
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: company.name,
+  url: Astro.site?.href,
+  logo: new URL("/favicon.svg", Astro.site).href,
+  email: company.email,
+  telephone: company.phone,
+  address: { "@type": "PostalAddress", streetAddress: "Level 12, Innovation Tower", addressLocality: "Colombo 03", addressCountry: "LK" },
+};
+---
+<!doctype html>
+<html lang="en" style="--font-display:'Bricolage Grotesque';--font-mono:'JetBrains Mono'">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#070b14" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="squared-i" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    <noscript><style>.reveal,.w>span,.rise-fade{opacity:1!important;transform:none!important}.pre{display:none}</style></noscript>
+  </head>
+  <body>
+    <Preloader client:load />
+    <GlobalFX client:idle />
+    <Palette client:idle />
+    <Header client:load pathname={pathname} />
+    <MobileMenu client:idle pathname={pathname} />
+    <main><slot /></main>
+    <Footer />
+    <MobileDock client:idle pathname={pathname} />
+    <script>
+      // Scroll-in reveals and card tilt: plain DOM, no framework needed.
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+      document.addEventListener("mousemove", (e) => {
+        const el = (e.target as Element).closest?.(".tilt") as HTMLElement | null;
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = `perspective(900px) rotateY(${px * 8}deg) rotateX(${-py * 8}deg)`;
+      }, { passive: true });
+      document.addEventListener("mouseout", (e) => {
+        const el = (e.target as Element).closest?.(".tilt") as HTMLElement | null;
+        if (el && !el.contains(e.relatedTarget as Node)) el.style.transform = "";
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,50 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Reveal from "../components/Reveal.astro";
+import Icon from "../components/Icon.jsx";
+import { jobs, perks } from "../lib/data";
+---
+<Base title="Careers" description="Join a team of curious, kind and exacting engineers, designers and strategists building software that matters.">
+  <PageHero eyebrow="Careers" text="Join a team of curious, kind and exacting people building software that matters.">
+    <Fragment slot="title">Do the best work of <span class="grad">your career.</span></Fragment>
+  </PageHero>
+  <section class="section">
+    <div class="container">
+      <Reveal class="sec-head">
+        <span class="eyebrow">Why squared-i</span>
+        <h2>Built for people who love their craft.</h2>
+      </Reveal>
+      <div class="grid-4">
+        {perks.map((p, i) => (
+          <Reveal delay={i * 80}>
+            <div class="card" style="height: 100%">
+              <h3 style="margin-bottom: 10px">{p.title}</h3>
+              <p class="muted" style="font-size: .95rem">{p.text}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section" style="background: var(--bg-2)">
+    <div class="container">
+      <Reveal class="sec-head">
+        <span class="eyebrow">Open roles</span>
+        <h2>{jobs.length} positions open.</h2>
+      </Reveal>
+      <div class="jobs">
+        {jobs.map((j, i) => (
+          <Reveal delay={i * 60}>
+            <a href="/contact" class="job">
+              <b>{j.title}</b>
+              <span class="muted">{j.team}</span>
+              <span class="muted">{j.location} · {j.type}</span>
+              <Icon name="arrow" />
+            </a>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

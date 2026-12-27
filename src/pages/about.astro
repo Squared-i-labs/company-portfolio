@@ -1,0 +1,102 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Reveal from "../components/Reveal.astro";
+import Cta from "../components/Cta.astro";
+import Counter from "../components/Counter.jsx";
+import { LogoMark } from "../components/Logo.jsx";
+import { values, team, stats } from "../lib/data";
+
+const milestones = [
+  { y: "2018", t: "Founded in Colombo by a team of four engineers with a bias for craft." },
+  { y: "2020", t: "Opened our first international engagement, delivering a logistics platform across 3 countries." },
+  { y: "2022", t: "Launched the AI & Data practice and reached 25 team members." },
+  { y: "2024", t: "Achieved ISO 27001 certification and SOC 2 Type II compliance." },
+  { y: "2026", t: "Serving clients in 14 countries with 38 engineers, designers and strategists." },
+];
+---
+<Base title="Company" description="A small senior team with squared ambition. Meet the engineers, designers and strategists behind squared-i.">
+  <PageHero eyebrow="Company" text="We started squared-i on a simple belief: great software comes from small, senior teams who care about the details.">
+    <Fragment slot="title">Small team. <span class="grad">Squared ambition.</span></Fragment>
+  </PageHero>
+  <section class="section">
+    <div class="container split">
+      <Reveal>
+        <span class="eyebrow">Our mission</span>
+        <h2 style="margin-top: 16px">Make powerful technology feel simple.</h2>
+        <p>
+          Every business is becoming a software business. We help teams turn complex ideas into reliable products,
+          combining deep engineering with sharp design and a relentless focus on outcomes.
+        </p>
+        <p>
+          The name says it all: intelligence, applied twice. Once in how we build, and again in what we build for you.
+        </p>
+      </Reveal>
+      <Reveal delay={120} class="mission-art"><LogoMark size={190} /></Reveal>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="container">
+      <div class="stats">
+        {stats.map((s) => (
+          <div class="stat">
+            <strong class="grad"><Counter client:visible value={s.value} suffix={s.suffix} decimals={s.decimals} /></strong>
+            <span>{s.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: var(--bg-2)">
+    <div class="container">
+      <Reveal class="sec-head">
+        <span class="eyebrow">Principles</span>
+        <h2>What we stand for.</h2>
+      </Reveal>
+      <div class="grid-4">
+        {values.map((v, i) => (
+          <Reveal delay={i * 80}>
+            <div class="card" style="height: 100%">
+              <h3 style="margin-bottom: 10px">{v.title}</h3>
+              <p class="muted" style="font-size: .95rem">{v.text}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split" style="align-items: start">
+      <Reveal>
+        <span class="eyebrow">Our journey</span>
+        <h2 style="margin-top: 16px">Eight years of building.</h2>
+      </Reveal>
+      <Reveal class="timeline">
+        {milestones.map((m) => (
+          <div class="tl"><b>{m.y}</b><p>{m.t}</p></div>
+        ))}
+      </Reveal>
+    </div>
+  </section>
+
+  <section class="section" style="background: var(--bg-2)">
+    <div class="container">
+      <Reveal class="sec-head">
+        <span class="eyebrow">Leadership</span>
+        <h2>The people behind the product.</h2>
+      </Reveal>
+      <div class="grid-4">
+        {team.map((p, i) => (
+          <Reveal delay={i * 80} class="person">
+            <div class="face">{p.name.split(" ").map((w) => w[0]).join("")}</div>
+            <b>{p.name}</b><br /><small>{p.role}</small>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Cta title="Want to work with us?" text="Whether you're a client or a future colleague, we'd love to hear from you." />
+</Base>

@@ -1,0 +1,38 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Reveal from "../components/Reveal.astro";
+import Cta from "../components/Cta.astro";
+import CaseCard from "../components/CaseCard.jsx";
+import { caseStudies, testimonials } from "../lib/data";
+---
+<Base title="Work" description="Case studies from logistics, fintech, healthcare and retail: real platforms with measurable results.">
+  <PageHero eyebrow="Case studies" text="A selection of products and platforms we've designed, built and operated with our partners.">
+    <Fragment slot="title">Proof, not <span class="grad">promises.</span></Fragment>
+  </PageHero>
+  <section class="section" style="padding-top: 60px">
+    <div class="container grid-2">
+      {caseStudies.map((c, i) => (
+        <Reveal delay={(i % 2) * 90}><CaseCard study={c} index={i} /></Reveal>
+      ))}
+    </div>
+  </section>
+  <section class="section" style="background: var(--bg-2)">
+    <div class="container">
+      <div class="grid-3">
+        {testimonials.map((t, i) => (
+          <Reveal delay={i * 90}>
+            <figure class="card quote" style="height: 100%">
+              <p>{t.quote}</p>
+              <figcaption class="who">
+                <span class="avatar">{t.name[0]}</span>
+                <span><b>{t.name}</b><small>{t.role}</small></span>
+              </figcaption>
+            </figure>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Base>
